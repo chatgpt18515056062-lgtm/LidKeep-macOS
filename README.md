@@ -14,7 +14,7 @@ A lightweight native macOS menu bar utility that physically turns off the built-
 [![Price](https://img.shields.io/badge/Price-Freeware-007aff?style=flat-square)](https://www.miraclemoment.online/lidkeep/)
 [![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-6e6e73?style=flat-square)](./LICENSE)
 
-[English](./README.md) · [简体中文](./README.zh-CN.md) · [Website](https://www.miraclemoment.online/lidkeep/) · [Download v1.0.0 DMG](https://github.com/chatgpt18515056062-lgtm/LidKeep-macOS/releases/latest)
+[English](./README.md) · [简体中文](./README.zh-CN.md) · [Website](https://www.miraclemoment.online/lidkeep/) · [Download v1.1.0 DMG](https://github.com/chatgpt18515056062-lgtm/LidKeep-macOS/releases/latest)
 
 </div>
 
@@ -26,9 +26,9 @@ A lightweight native macOS menu bar utility that physically turns off the built-
 
 Running a MacBook closed for remote desktop, SSH, or long-running AI agent jobs usually forces ugly trade-offs: half-open lids wearing out the panel, terminal `pmset` hacks, or forgetting to restore sleep before tossing your Mac into a backpack.
 
-**LidKeep** lives quietly in your macOS menu bar (just **0.21 MB**) and solves it cleanly:
+**LidKeep** lives quietly in your macOS menu bar (just **0.22 MB**) and solves it cleanly:
 
-- **Physical Built-in Screen Off + HiDPI Virtual Display** — Hardware-level screen off on lid close while automatically mounting a crisp **2560×1440 HiDPI** virtual monitor for smooth remote desktop sessions.
+- **True Built-in Display Disconnect + HiDPI Virtual Display** — Promotes a crisp **2560×1440 HiDPI** virtual monitor to primary and disconnects the built-in display via a session-scoped transaction (`kCGConfigureForSession`) on lid close (0 Nits, zero burn-in), with automatic crash-safe recovery on lid open or exit.
 - **10% Battery Safety Guard + 3% Hysteresis** — Keep working unplugged above your threshold; drop below 10% (configurable: `10% / 15% / 20% / 30%`) and LidKeep unmounts the virtual monitor and restores native sleep until recharged to `≥13%` or AC returns.
 - **Zero CLI Setup (Touch ID Once)** — Install, upgrade, or uninstall the background power helper directly from the menu bar using native macOS authentication dialogs. Daily toggles require zero prompts.
 - **One Switch Back to Native Sleep** — Flip the toggle off before packing your laptop. Every sleep assertion and virtual display releases instantly to prevent bag overheating.
@@ -49,18 +49,18 @@ Running a MacBook closed for remote desktop, SSH, or long-running AI agent jobs 
 
 | Field | Value |
 | :--- | :--- |
-| **Latest Version** | `v1.0.0` |
-| **Download (GitHub Releases)** | [LidKeep-1.0.0-arm64.dmg](https://github.com/chatgpt18515056062-lgtm/LidKeep-macOS/releases/latest) |
-| **Download (Fast Mirror)** | [dl.miraclemoment.online](https://dl.miraclemoment.online/macos/lidkeep/LidKeep-1.0.0-arm64.dmg) |
-| **File Size** | `0.21 MB` (`220,014 bytes`) |
+| **Latest Version** | `v1.1.0` |
+| **Download (GitHub Releases)** | [LidKeep-1.1.0-arm64.dmg](https://github.com/chatgpt18515056062-lgtm/LidKeep-macOS/releases/latest) |
+| **Download (Fast Mirror)** | [dl.miraclemoment.online](https://dl.miraclemoment.online/macos/lidkeep/LidKeep-1.1.0-arm64.dmg) |
+| **File Size** | `0.22 MB` (`227,740 bytes`) |
 | **Compatibility** | macOS 13.0+ · Apple Silicon (`arm64`) |
-| **Apple Notarization** | Accepted (`9e3dc3f3-af96-4727-9833-ac6b9098938c`) |
-| **SHA-256** | `cbbbfff075c8014cacdb3e8aace4a8bd41a584156f52fa6aa299ee69cf063776` |
+| **Apple Notarization** | Accepted (`44fca6b5-1d29-464c-a5d8-20608958dad6`) |
+| **SHA-256** | `82b685ab2117817eb91f5767765a378b23dbb461a1fe79eb1b54708cdc0d6804` |
 
 Verify the downloaded DMG locally:
 
 ```bash
-shasum -a 256 LidKeep-1.0.0-arm64.dmg
+shasum -a 256 LidKeep-1.1.0-arm64.dmg
 spctl -a -vv /Applications/LidKeep.app
 ```
 
@@ -68,7 +68,7 @@ spctl -a -vv /Applications/LidKeep.app
 
 ## Quick Start
 
-1. Download **LidKeep-1.0.0-arm64.dmg**, open it, and drag **LidKeep.app** into **Applications**.
+1. Download **LidKeep-1.1.0-arm64.dmg**, open it, and drag **LidKeep.app** into **Applications**.
 2. Click the monitor icon in your menu bar and approve once using **Touch ID** or your administrator password.
 3. Close the lid anytime while enabled — toggle it off before packing your MacBook in a backpack.
 
